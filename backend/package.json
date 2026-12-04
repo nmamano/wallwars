@@ -33,6 +33,7 @@
     "node": "22.x"
   },
   "overrides": {
-    "@types/node": "22.x"
+    "@types/node": "22.x",
+    "ws": "^8.23.0"
   }
 }
