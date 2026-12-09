@@ -648,4 +648,6 @@ const gameSchema = new Schema(
   },
   { versionKey: false }
 );
-const Game = mongoose.model("Game", gameSchema);
+// Typed by gameDocument: mongoose 9 infers the nested arrays of gameSchema as
+// a type that gameModelToDBGame cannot read.
+const Game = mongoose.model<gameDocument>("Game", gameSchema);
