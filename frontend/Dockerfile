@@ -1,7 +1,7 @@
 # Static frontend for the shared VPS. The image holds only the Vite build in /build;
 # nothing runs it. The VPS deploy copies /build out (docker create + docker cp) and
 # Caddy serves it. The build values are public: they ship in the bundle.
-FROM node:22-slim AS build
+FROM node:22.24.0-slim AS build
 WORKDIR /app
 COPY package.json package-lock.json ./
 RUN npm ci

@@ -1,5 +1,5 @@
 # Build stage
-FROM node:22-slim AS builder
+FROM node:22.24.0-slim AS builder
 
 WORKDIR /app
 
@@ -10,7 +10,7 @@ COPY backend/ .
 RUN npm run build
 
 # Production stage
-FROM node:22-slim
+FROM node:22.24.0-slim
 
 WORKDIR /app
 
