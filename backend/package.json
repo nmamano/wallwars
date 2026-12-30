@@ -17,7 +17,7 @@
     "express-openid-connect": "^2.20.2",
     "jose": "^5.10.0",
     "mongodb": "~7.9.1",
-    "mongoose": "^9.13.3",
+    "mongoose": "^9.13.5",
     "socket.io": "^4.8.3",
     "unique-names-generator": "^4.7.1",
     "wallwars-core": "^0.0.5"
