@@ -103,15 +103,12 @@ function Header({
         {isLargeScreen && <span>&nbsp;</span>}
         {hasJoinCode && (
           <CopyToClipboard
-            // @ts-ignore
-            style={{ cursor: "pointer" }}
-            // @ts-ignore
             text={joinCode}
             onCopy={() =>
               showToastNotification("Join code copied to clipboard!")
             }
           >
-            <span>Code {joinCode}</span>
+            <span style={{ cursor: "pointer" }}>Code {joinCode}</span>
           </CopyToClipboard>
         )}
       </span>

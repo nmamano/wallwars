@@ -233,21 +233,7 @@ export default function Board({
           alignItems = letterCoordHere ? "flex-end" : "flex-start";
         }
 
-        type cellStyle = {
-          backgroundColor: string;
-          display: string;
-          justifyContent: string;
-          alignItems: string;
-          position: string;
-          cursor?: string;
-          border?: string;
-          borderTop?: string;
-          borderBottom?: string;
-          borderLeft?: string;
-          borderRight?: string;
-        };
-
-        const style: cellStyle = {
+        const style: React.CSSProperties = {
           backgroundColor: color,
           display: "flex",
           justifyContent: justifyContent,
@@ -272,7 +258,7 @@ export default function Board({
         // cell very close to a wall (within the closest 5%), nothing happens.
         // We don't do the same for walls because walls are already narrow,
         // so we don't want to make them harder to click.
-        const clickableGroundStyle = {
+        const clickableGroundStyle: React.CSSProperties = {
           position: "absolute",
           height: "90%",
           width: "90%",
@@ -297,7 +283,6 @@ export default function Board({
             key={`${pos[0]}_${pos[1]}`}
             onMouseEnter={() => handleMouseEnter(pos)}
             onMouseLeave={handleMouseLeave}
-            // @ts-ignore
             style={style}
             onClick={
               (cellType === CellType.wall || cellType === CellType.pillar) &&
@@ -310,7 +295,6 @@ export default function Board({
           >
             {cellType === CellType.ground && (
               <div
-                // @ts-ignore
                 style={clickableGroundStyle}
                 onClick={
                   handleClick !== null

@@ -1,4 +1,4 @@
-import { useState, useEffect } from "react";
+import { CSSProperties, useState, useEffect } from "react";
 import { useImmer } from "use-immer";
 import { useMediaQuery } from "react-responsive";
 import cloneDeep from "lodash.clonedeep";
@@ -139,7 +139,7 @@ export default function LobbyTabs({
     setHoveredTab(null);
   };
 
-  const tabStyle = {
+  const tabStyle: CSSProperties = {
     alignSelf: "stretch",
     justifySelf: "stretch",
     display: "flex",
@@ -176,10 +176,8 @@ export default function LobbyTabs({
     "disabledTab",
     isDarkModeOn
   );
-  // @ts-ignore
   liveGamesStyle.color = getColor(menuTheme, "disabledTabText", isDarkModeOn);
-  // @ts-ignore
-  liveGamesStyle.cursor = null;
+  delete liveGamesStyle.cursor;
 
   return (
     <div

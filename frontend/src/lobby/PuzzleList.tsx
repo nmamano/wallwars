@@ -1,5 +1,4 @@
-// @ts-nocheck (necessary because of a problem with the <tr> tag)
-import { useEffect } from "react";
+import { CSSProperties, useEffect } from "react";
 import { useImmer } from "use-immer";
 import { getColor, MenuThemeName } from "../shared/colorThemes";
 import css from "../shared/hoverHighlight.module.css";
@@ -63,7 +62,7 @@ export default function PuzzleList({
     getColor(menuTheme, "recentGamesAlternate", isDarkModeOn),
     getColor(menuTheme, "container", isDarkModeOn),
   ];
-  const headEntryStyle = {
+  const headEntryStyle: CSSProperties = {
     textAlign: "center",
     position: "sticky",
     top: "0px",
@@ -72,7 +71,7 @@ export default function PuzzleList({
     borderRadius: "0",
     backgroundColor: colBg,
   };
-  const entryStyle = {
+  const entryStyle: CSSProperties = {
     textAlign: "center",
     paddingTop: "0.15rem",
     paddingBottom: "0.15rem",

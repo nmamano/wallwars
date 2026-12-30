@@ -1,4 +1,4 @@
-// @ts-nocheck (necessary because of a problem with the table tags)
+import { CSSProperties } from "react";
 import { useMediaQuery } from "react-responsive";
 import { CopyToClipboard } from "react-copy-to-clipboard";
 import showToastNotification from "../shared/showToastNotification";
@@ -11,13 +11,13 @@ import {
 import { ThemeName, getColor } from "../shared/colorThemes";
 import css from "../shared/hoverHighlight.module.css";
 
-const tdStyle = {
+const tdStyle: CSSProperties = {
   textAlign: "center",
   paddingTop: "0.15rem",
   paddingBottom: "0.15rem",
   borderRadius: "0",
 };
-const tdStyleMonospace = {
+const tdStyleMonospace: CSSProperties = {
   textAlign: "center",
   paddingTop: "0.15rem",
   paddingBottom: "0.15rem",
@@ -51,7 +51,7 @@ export default function MoveHistoryTable({
     getColor(menuTheme, "container", isDarkModeOn),
     getColor(boardTheme, "currentMove", isDarkModeOn),
   ];
-  const headEntryStyle = {
+  const headEntryStyle: CSSProperties = {
     textAlign: "center",
     position: "sticky",
     top: "0px",
@@ -80,14 +80,13 @@ export default function MoveHistoryTable({
           <tr>
             <th style={headEntryStyle}>#</th>
             <th style={headEntryStyle}>
-              <CopyToClipboard //@ts-ignore
-                style={{ cursor: "pointer" }}
+              <CopyToClipboard
                 text={getStandardNotation(moveHistory)}
                 onCopy={() =>
                   showToastNotification("Game copied to clipboard!")
                 }
               >
-                <span>Moves</span>
+                <span style={{ cursor: "pointer" }}>Moves</span>
               </CopyToClipboard>
             </th>
             <th style={headEntryStyle}>Distance</th>

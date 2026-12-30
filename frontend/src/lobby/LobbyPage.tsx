@@ -229,7 +229,6 @@ export default function LobbyPage({
           handleGoToProfile={handleGoToProfile}
         />
         <LobbyForm
-          // @ts-ignore
           appState={appState}
           isLargeScreen={isLargeScreen}
           showMoreOptions={state.showMoreOptions}

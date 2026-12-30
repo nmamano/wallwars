@@ -1,4 +1,4 @@
-// @ts-nocheck (necessary because of a problem with the table tags)
+import { CSSProperties } from "react";
 import { prettyDate } from "../shared/utils";
 import {
   timeControlToString,
@@ -28,7 +28,7 @@ export default function ChallengeList({
     getColor(menuTheme, "recentGamesAlternate", isDarkModeOn),
     getColor(menuTheme, "container", isDarkModeOn),
   ];
-  const headEntryStyle = {
+  const headEntryStyle: CSSProperties = {
     textAlign: "center",
     position: "sticky",
     top: "0px",
@@ -37,7 +37,7 @@ export default function ChallengeList({
     borderRadius: "0",
     backgroundColor: colBg,
   };
-  const entryStyle = {
+  const entryStyle: CSSProperties = {
     textAlign: "center",
     paddingTop: "0.15rem",
     paddingBottom: "0.15rem",

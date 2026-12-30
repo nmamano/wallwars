@@ -1,4 +1,4 @@
-// @ts-nocheck (necessary because of a problem with the <tr> tag)
+import { CSSProperties } from "react";
 import { TimeControl, timeControlToString } from "../shared/gameLogicUtils";
 import { prettyDate } from "../shared/utils";
 import { getColor, MenuThemeName } from "../shared/colorThemes";
@@ -32,7 +32,7 @@ export default function RecentGameList({
     getColor(menuTheme, "recentGamesAlternate", isDarkModeOn),
     getColor(menuTheme, "container", isDarkModeOn),
   ];
-  const headEntryStyle = {
+  const headEntryStyle: CSSProperties = {
     textAlign: "center",
     position: "sticky",
     top: "0px",
@@ -41,13 +41,13 @@ export default function RecentGameList({
     borderRadius: "0",
     backgroundColor: colBg,
   };
-  const entryStyle = {
+  const entryStyle: CSSProperties = {
     textAlign: "center",
     paddingTop: "0.15rem",
     paddingBottom: "0.15rem",
     borderRadius: "0",
   };
-  const boldEntryStyle = {
+  const boldEntryStyle: CSSProperties = {
     textAlign: "center",
     paddingTop: "0.15rem",
     paddingBottom: "0.15rem",
