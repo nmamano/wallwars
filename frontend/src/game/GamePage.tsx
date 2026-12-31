@@ -1,5 +1,5 @@
-import { useEffect } from "react";
-import { useParams } from "react-router";
+import { useEffect, useState } from "react";
+import { useNavigate, useParams } from "react-router";
 import { useImmer } from "use-immer";
 import UIfx from "uifx";
 import moveSoundAudio from "./../static/moveSound.mp3";
@@ -7,7 +7,7 @@ import showToastNotification from "../shared/showToastNotification";
 import { useCookies } from "react-cookie";
 import { getAiMove } from "../shared/computerAi";
 import { cellSizes, maxBoardDims } from "../shared/globalSettings";
-import { getPuzzle } from "./puzzles";
+import { getAdjacentPuzzleId, getPuzzle } from "./puzzles";
 import {
   GameState,
   RoleEnum,
@@ -90,10 +90,17 @@ export default function GamePage({
   handleGoToProfile: () => void;
 }): JSX.Element {
   const { gameId, puzzleId } = useParams();
+  const navigate = useNavigate();
   const isPuzzleMode = puzzleId !== undefined;
   const isComputerMode = gameId === "computer";
   const isLocalMode = gameId === "local";
   const isUploadedMode = gameId === "uploaded";
+  const prevPuzzleId = isPuzzleMode
+    ? getAdjacentPuzzleId(puzzleId, -1)
+    : undefined;
+  const nextPuzzleId = isPuzzleMode
+    ? getAdjacentPuzzleId(puzzleId, 1)
+    : undefined;
 
   const menuTheme = clientParams.menuTheme;
   const isDarkModeOn = clientParams.isDarkModeOn;
@@ -103,6 +110,9 @@ export default function GamePage({
 
   // The 'state' object contains every other piece of state.
   const [state, updateState] = useImmer<GameState>(createInitialState(cookies));
+  const [loadedPuzzleId, setLoadedPuzzleId] = useState<string | undefined>(
+    undefined
+  );
 
   //===================================================
   // Communication FROM the server.
@@ -476,27 +486,43 @@ export default function GamePage({
         draftState.arePlayersPresent[1] = true;
       });
     } else if (isPuzzleMode) {
-      const puzzle = getPuzzle(puzzleId);
-      if (!puzzle) {
-        console.log("show toast notification: puzzle not found");
-        showToastNotification("Puzzle not found.", 5000);
-        handleReturnToLobby();
-        return;
-      }
-      updateState((draftState) => {
-        applyCreatedPuzzle({
-          draftState,
-          name: clientParams.playerName,
-          token: clientParams.token,
-          puzzle: puzzle,
-        });
-        draftState.arePlayersPresent[0] = true;
-        draftState.arePlayersPresent[1] = true;
-      });
+      // Handled in the puzzleId effect below so switching puzzles resets state cleanly.
     } else {
       console.error("unknown client role", clientParams.clientRole);
     }
   });
+
+  // Initialize or reset state when entering or switching puzzles.
+  useEffect(() => {
+    if (!isPuzzleMode) return;
+    const puzzle = getPuzzle(puzzleId);
+    if (!puzzle) {
+      console.log("show toast notification: puzzle not found");
+      showToastNotification("Puzzle not found.", 5000);
+      handleReturnToLobby();
+      return;
+    }
+    updateState((draftState) => {
+      const nextState = createInitialState(cookies);
+      nextState.isVolumeOn = draftState.isVolumeOn;
+      nextState.zoomLevel = draftState.zoomLevel;
+      applyCreatedPuzzle({
+        draftState: nextState,
+        name: clientParams.playerName,
+        token: clientParams.token,
+        puzzle,
+      });
+      nextState.arePlayersPresent[0] = true;
+      nextState.arePlayersPresent[1] = true;
+      return nextState;
+    });
+    setLoadedPuzzleId(puzzleId);
+  }, [puzzleId]);
+
+  const handleGoToPuzzle = (targetPuzzleId: string | undefined) => {
+    if (!targetPuzzleId) return;
+    navigate(`/puzzle/${targetPuzzleId}`, { replace: true });
+  };
 
   const isOfflineMode = () =>
     isLocalMode || isComputerMode || isPuzzleMode || isUploadedMode;
@@ -763,7 +789,7 @@ export default function GamePage({
   // Play the right continuations in puzzle mode.
   //===================================================
   useEffect(() => {
-    if (!isPuzzleMode) return;
+    if (!isPuzzleMode || loadedPuzzleId !== puzzleId) return;
     if (state.lifeCycleStage < 1) return;
     if (!lastPuzzleMoveIsCorrect(state, getPuzzle(puzzleId)!)) {
       console.log("show toast: suboptimal move");
@@ -1158,6 +1184,40 @@ export default function GamePage({
             />
           </div>
         )}
+      {isPuzzleMode && (
+        <div
+          style={{
+            marginTop: "1rem",
+            marginBottom: "2rem",
+            display: "flex",
+            justifyContent: "center",
+            alignItems: "center",
+            gap: "1rem",
+          }}
+        >
+          <TextButton
+            text="Previous puzzle"
+            tooltip="Go to the previous puzzle"
+            menuTheme={menuTheme}
+            isDarkModeOn={isDarkModeOn}
+            disabled={prevPuzzleId === undefined}
+            onClick={() => handleGoToPuzzle(prevPuzzleId)}
+          />
+          <TextButton
+            text="Next puzzle"
+            tooltip="Go to the next puzzle"
+            menuTheme={menuTheme}
+            isDarkModeOn={isDarkModeOn}
+            disabled={nextPuzzleId === undefined}
+            isImportant={
+              nextPuzzleId !== undefined &&
+              loadedPuzzleId === puzzleId &&
+              state.lifeCycleStage === 4
+            }
+            onClick={() => handleGoToPuzzle(nextPuzzleId)}
+          />
+        </div>
+      )}
       <div style={{ height: "100%" }}></div>
       <BooleanDialog
         isOpen={state.showDrawDialog}

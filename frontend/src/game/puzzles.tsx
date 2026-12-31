@@ -155,3 +155,12 @@ export const puzzles: Puzzle[] = [
 export function getPuzzle(id: string): Puzzle | undefined {
   return puzzles.find((puzzle) => puzzle.id === id);
 }
+
+export function getAdjacentPuzzleId(
+  puzzleId: string,
+  offset: -1 | 1
+): string | undefined {
+  const index = puzzles.findIndex((puzzle) => puzzle.id === puzzleId);
+  if (index === -1) return undefined;
+  return puzzles[index + offset]?.id;
+}
